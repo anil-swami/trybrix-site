@@ -37,6 +37,7 @@ const year = new Date().getFullYear();
   </div>
   <div class="wrap footer__bottom">
     <p>© {year} {site.name}. All rights reserved.</p>
+    <nav class="footer__legal" aria-label="Free tools and policies">{t.legal.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
     <p>{t.credit}</p>
   </div>
 </footer>
@@ -55,6 +56,7 @@ const year = new Date().getFullYear();
   .footer__contact :global(.icon) { color: var(--coral); }
   .footer__bottom { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .88rem; }
   .footer__bottom p { margin: 0; }
+  .footer__legal { display: flex; gap: 1.2rem; flex-wrap: wrap; }
   @media (max-width: 960px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; gap: 2rem; } }
 </style>

@@ -145,3 +145,11 @@ test('404 page: on-brand, not indexed, with ways back', () => {
   assert.equal((h.match(/<h1[\s>]/g) || []).length, 1);
   for (const href of ['href="/"', 'href="/#work"', 'href="/#contact"', 'href="https://3d.trybrix.site/"']) assert.ok(h.includes(href), href);
 });
+
+// ---------- Footer: links to the free tools and the privacy policy (AdSense reviewers look for both) ----------
+test('footer links to the free tools and the privacy policy', () => {
+  const footer = html.slice(html.indexOf('<footer'));
+  assert.ok(footer.includes('href="https://tools.trybrix.site/"'), 'Free tools link');
+  assert.ok(footer.includes('href="https://tools.trybrix.site/privacy/"'), 'Privacy link');
+  assert.ok(footer.includes('href="https://tools.trybrix.site/terms/"'), 'Terms link');
+});
