@@ -12,10 +12,10 @@ const wa = whatsappLink();
         {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         <li><a class="nav__play" href={site.play.href} title={site.play.title}><Icon name="Gamepad2" size={18} /> {site.play.label}</a></li>
       </ul>
-      <a class="btn btn--sm nav__cta-mobile" href="/#contact">Get a quote <Icon name="ArrowRight" size={16} /></a>
+      <a class="btn btn--sm nav__cta-mobile" href={site.headerCta.href}>{site.headerCta.label} <Icon name="ArrowRight" size={16} /></a>
     </nav>
     {wa && <a class="btn btn--wa btn--sm header__wa" href={wa} target="_blank" rel="noopener"><Icon name="MessageCircle" size={16} /> WhatsApp</a>}
-    <a class="btn btn--sm header__cta" href="/#contact">Get a quote <Icon name="ArrowRight" size={16} /></a>
+    <a class="btn btn--sm header__cta" href={site.headerCta.href}>{site.headerCta.label} <Icon name="ArrowRight" size={16} /></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-menu-toggle>
       <span></span><span></span><span></span>
     </button>

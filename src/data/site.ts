@@ -23,6 +23,10 @@ export const site = {
   // phone number. Link a tech-only CV here when there is one.
   // Tech-only CV, generated from scripts/cv.html by `npm run cv`.
   cv: '/anil-swami-cv.pdf',
+  // Google AdSense publisher ID (also in public/ads.txt). The script goes in every page's <head>.
+  adsense: { client: 'ca-pub-1931212408089557' },
+  // Header button (desktop and phone menu): the free tools site.
+  headerCta: { label: 'Free tools', href: 'https://tools.trybrix.site/' },
   // The 3D portfolio, kept as its own site.
   play: { label: "Let's play", href: 'https://3d.trybrix.site/', title: 'My 3D driving-game portfolio' },
   nav: [

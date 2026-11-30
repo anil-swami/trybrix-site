@@ -153,3 +153,20 @@ test('footer links to the free tools and the privacy policy', () => {
   assert.ok(footer.includes('href="https://tools.trybrix.site/privacy/"'), 'Privacy link');
   assert.ok(footer.includes('href="https://tools.trybrix.site/terms/"'), 'Terms link');
 });
+
+// ---------- AdSense (publisher ca-pub-1931212408089557) and the Free tools menu button ----------
+test('AdSense code is in the head of every page, and ads.txt authorises Google', () => {
+  for (const page of ['dist/index.html', 'dist/404.html']) {
+    const h = readFileSync(file(page), 'utf8');
+    const head = h.slice(0, h.indexOf('</head>'));
+    assert.match(head, /<script async src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-1931212408089557" crossorigin="anonymous"><\/script>/, page);
+  }
+  const ads = readFileSync(file('dist/ads.txt'), 'utf8');
+  assert.match(ads, /^google\.com, pub-1931212408089557, DIRECT, f08c47fec0942fa0$/m);
+});
+
+test('main menu button is "Free tools" (replaces "Get a quote")', () => {
+  const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+  assert.equal((header.match(/href="https:\/\/tools\.trybrix\.site\/"[^>]*>Free tools/g) || []).length, 2, 'desktop + phone menu');
+  assert.doesNotMatch(header, /Get a quote/);
+});
