@@ -228,3 +228,8 @@ test('projects: each demo has a screenshot, its tech stack and a live-demo link 
     for (const t of p.tech) assert.ok(html.includes(`<li>${t}</li>`) || html.includes(`>${t}</li>`), `${p.slug}: ${t}`);
   }
 });
+
+test('favicons: Block B logo as SVG, ICO, 32px PNG and Apple icon, all linked', () => {
+  for (const f of ['favicon.svg', 'favicon.ico', 'favicon-32.png', 'apple-touch-icon.png']) assert.ok(existsSync(file(`dist/${f}`)), f);
+  for (const h of ['href="/favicon.ico"', 'href="/favicon-32.png"', 'rel="apple-touch-icon" href="/apple-touch-icon.png"']) assert.ok(html.includes(h), h);
+});
