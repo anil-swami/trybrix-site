@@ -10,7 +10,7 @@ Two GitHub repositories, one domain each (GitHub Pages allows one custom domain 
 DNS (Hostinger): the trybrix.site apex records point to GitHub Pages; `3d` is a CNAME to `anil-swami.github.io`.
 
 ## Publish this site
-This folder (`C:\Ani\portfolio`, branch `rebuild/no-3d`) has a second remote called `site` for the new repository.
+This folder (`C:\Ani\TryBrix\trybrix.site`, branch `rebuild/no-3d`; it was `C:\Ani\portfolio` until 30 Nov 2026) has a second remote called `site` for the new repository.
 
 1. `npm test` and `npm run test:e2e` (the build writes `dist/`).
 2. Commit, including `dist/`.
