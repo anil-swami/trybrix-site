@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import Seo from '../components/Seo.astro';
+import Analytics from '../components/Analytics.astro';
 import { site } from '../data/site';
 
 interface Props { title: string; description: string; noindex?: boolean }
@@ -19,6 +20,7 @@ const { title, description, noindex = false } = Astro.props;
     <meta name="theme-color" content="#16123f" />
     <Seo title={title} description={description} noindex={noindex} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Analytics />
     <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense.client}`} crossorigin="anonymous"></script>
     <script is:inline>document.documentElement.classList.add('js');</script>
     <slot name="head" />

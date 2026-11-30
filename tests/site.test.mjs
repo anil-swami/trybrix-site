@@ -170,3 +170,17 @@ test('main menu button is "Free tools" (replaces "Get a quote")', () => {
   assert.equal((header.match(/href="https:\/\/tools\.trybrix\.site\/"[^>]*>Free tools/g) || []).length, 2, 'desktop + phone menu');
   assert.doesNotMatch(header, /Get a quote/);
 });
+
+// ---------- Google Analytics (G-KSTDZ8NW75, shared with tools.trybrix.site) ----------
+test('Google Analytics loads with Europe/UK consent defaults, without query strings', () => {
+  for (const page of ['dist/index.html', 'dist/404.html']) {
+    const h = readFileSync(file(page), 'utf8');
+    const head = h.slice(0, h.indexOf('</head>'));
+    assert.match(head, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-KSTDZ8NW75"><\/script>/, page);
+    const consent = head.indexOf("gtag('consent', 'default'");
+    assert.match(head, /id = "G-KSTDZ8NW75"/, page); // passed in from src/data/site.ts
+    assert.ok(consent > 0 && head.indexOf("gtag('config', id") > consent, page);
+    assert.ok(head.includes("'GB'") && head.includes("'DE'"), page);
+    assert.match(head, /page_location: location\.origin \+ location\.pathname/, page);
+  }
+});

@@ -1,0 +1,22 @@
+---
+// Google Analytics 4: property "TryBrix websites", stream "TryBrix sites" (shared with tools.trybrix.site).
+// Visitors in the EEA, UK and Switzerland start with analytics and ad storage OFF until they consent (Google's
+// consent message from AdSense "Privacy & messaging" updates it). Page addresses are sent without query strings.
+// The ID lives in src/data/site.ts (site.analytics.id).
+import { site } from '../data/site';
+const id = site.analytics.id;
+---
+<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>
+<script is:inline define:vars={{ id }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+    region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU',
+      'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+    wait_for_update: 500,
+  });
+  gtag('js', new Date());
+  gtag('config', id, { page_location: location.origin + location.pathname });
+</script>

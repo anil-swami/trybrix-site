@@ -25,6 +25,8 @@ export const site = {
   cv: '/anil-swami-cv.pdf',
   // Google AdSense publisher ID (also in public/ads.txt). The script goes in every page's <head>.
   adsense: { client: 'ca-pub-1931212408089557' },
+  // Google Analytics 4 measurement ID (shared with tools.trybrix.site). Guide: C:\Ani\Ani_list\guides\google-analytics.
+  analytics: { id: 'G-KSTDZ8NW75' },
   // Header button (desktop and phone menu): the free tools site.
   headerCta: { label: 'Free tools', href: 'https://tools.trybrix.site/' },
   // The 3D portfolio, kept as its own site.
