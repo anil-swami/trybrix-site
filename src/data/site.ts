@@ -42,6 +42,7 @@ export const site = {
   nav: [
     { label: 'Services', href: '/#services' },
     { label: 'Work', href: '/#work' },
+    { label: 'Projects', href: '/#projects' },
     { label: 'Tools', href: '/#tools' },
     { label: 'About', href: '/#about' },
     { label: 'Contact', href: '/#contact' },
@@ -49,7 +50,8 @@ export const site = {
 
   // Headings, intros and button labels for each section of the home page.
   sections: {
-    work: { eyebrow: 'Selected work', title: 'Real websites,', highlight: 'live on the internet', intro: 'Built by the TryBrix founder for businesses he works with. Open them, click around, check the speed on your phone.', moreTitle: "More we've built", siteLink: 'Visit the live site' },
+    work: { eyebrow: 'Selected work', title: 'Real websites,', highlight: 'live on the internet', intro: 'Built by the TryBrix founder for businesses he works with. Open them, click around, check the speed on your phone.', moreTitle: "More we've built", siteLink: 'Visit the live site',
+      projectsTitle: 'Projects', projectsIntro: 'Demo websites and apps we built to show what is possible. The businesses are made up; the code is real, so open them and click around.', demoLink: 'Live demo', techLabel: 'Tech stack' },
     services: { eyebrow: 'Services', title: 'Everything you need to', highlight: 'build, launch and grow', intro: 'Start with one service or combine them. You always talk directly to the person doing the work.', cta: 'Get a quote' },
     tools: { eyebrow: 'Free tools', title: 'Free tools,', highlight: 'no sign-up', intro: 'Small, private tools for everyday tasks. They run in your browser, so nothing you add is uploaded.', cta: 'See all free tools', open: 'Open tool' },
     process: { eyebrow: 'How it works', title: 'From first call to', highlight: 'live and growing' },
@@ -112,6 +114,28 @@ export const site = {
       summary: "Moved a women's-training charity site and its email off a hacked server to clean, secure hosting, then set up a blog of 58 articles.",
       did: ['Moved the website and email off a hacked host', 'Fixed DNS so site and email point to the new host', 'Made the contact form send through the host\'s mail gateway', 'Published 58 articles on health and education'],
       tech: ['Node.js', 'GoDaddy', 'DNS', 'Email', 'GitHub'],
+    },
+  ],
+  // Demo projects, hosted at projects.trybrix.site (repo C:\Ani\TryBrix\projects.trybrix.site; source in
+  // C:\Ani\Antigravity and C:\Ani\Codex). Screenshots: public/projects/<slug>.jpg, copied from that repo's site/shots/.
+  projects: [
+    {
+      slug: 'zavia-journeys',
+      name: 'Zavia Journeys',
+      kind: 'Travel website · demo',
+      tint: 'amber' as Tint,
+      url: 'https://projects.trybrix.site/zavia-journeys/',
+      summary: 'A fast landing page for a boutique travel and heritage-stays company: destinations, packages priced in INR and USD, how it works and reviews.',
+      tech: ['Astro', 'TypeScript', 'CSS', 'Lucide icons', 'Google Antigravity (AI)'],
+    },
+    {
+      slug: 'goodfolk',
+      name: 'Goodfolk',
+      kind: 'Food-ordering web app · demo',
+      tint: 'green' as Tint,
+      url: 'https://projects.trybrix.site/goodfolk/',
+      summary: 'A food-ordering app for a neighbourhood marketplace: delivery or pickup, dish filters, favourites, and a bag with quantities and a running subtotal.',
+      tech: ['HTML', 'CSS', 'JavaScript', 'No framework', 'OpenAI Codex (AI)'],
     },
   ],
   more: [

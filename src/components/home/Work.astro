@@ -31,6 +31,31 @@ const t = site.sections.work;
       ))}
     </div>
 
+    <div class="projects" id="projects">
+      <h3 class="projects__title reveal">{t.projectsTitle}</h3>
+      <p class="projects__intro reveal">{t.projectsIntro}</p>
+      <div class="cases">
+        {site.projects.map((w, i) => (
+          <article class="case-card reveal" data-tint={w.tint} style={`--d:${i * 0.1}s`}>
+            <a class="case-card__shot" href={w.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <span class="browser" aria-hidden="true"><i></i><i></i><i></i><span>{w.url.replace('https://', '')}</span></span>
+              <img src={`/projects/${w.slug}.jpg`} alt={`Home page of the ${w.name} demo`} width="1200" height="750" loading="lazy" decoding="async" />
+            </a>
+            <div class="case-card__body">
+              <span class="case-card__kind">{w.kind}</span>
+              <h3>{w.name}</h3>
+              <p>{w.summary}</p>
+              <p class="tech-label">{t.techLabel}</p>
+              <ul class="tags">{w.tech.map((x) => <li>{x}</li>)}</ul>
+              <div class="case-card__links">
+                <a class="btn btn--deep btn--sm" href={w.url} target="_blank" rel="noopener">{t.demoLink} <Icon name="ArrowUpRight" size={16} /></a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
     <h3 class="more__title reveal">{t.moreTitle}</h3>
     <div class="more">
       {site.more.map((m, i) => (
@@ -48,6 +73,10 @@ const t = site.sections.work;
 </section>
 
 <style>
+  .projects { margin-top: 4rem; scroll-margin-top: 90px; }
+  .projects__title { font-size: 1.6rem; margin: 0 0 .4rem; }
+  .projects__intro { color: var(--muted); margin: 0 0 1.6rem; max-width: 60ch; }
+  .tech-label { margin: .4rem 0 .35rem !important; font-family: var(--font-head); font-weight: 600; font-size: .78rem !important; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
   .case-card { position: relative; display: flex; flex-direction: column; border-radius: 22px; background: #fff; border: 1px solid var(--line); overflow: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
   .case-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; z-index: 2; background: var(--tint); transform: scaleX(.2); transform-origin: left; transition: transform .45s ease; }

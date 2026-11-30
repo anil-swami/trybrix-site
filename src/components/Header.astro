@@ -36,7 +36,7 @@ const wa = whatsappLink();
   toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   document.querySelectorAll('#site-nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-  matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+  matchMedia('(min-width: 1041px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 10);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -73,7 +73,7 @@ const wa = whatsappLink();
   .is-open .menu-toggle span:nth-child(2) { opacity: 0; }
   .is-open .menu-toggle span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1040px) {
     .header__cta, .header__wa { display: none; }
     .menu-toggle { display: inline-flex; }
     .nav {

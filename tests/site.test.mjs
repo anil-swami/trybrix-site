@@ -47,7 +47,7 @@ test('home has every section', () => {
 });
 
 test('selected work: two cards linking straight to the live sites (no case-study pages)', () => {
-  assert.equal(countClass('case-card'), 2);
+  assert.equal(countClass('case-card'), 2 + site.projects.length); // 2 live client sites + demo projects
   for (const s of ['https://salsteel.co.in', 'https://mysaanchi.com']) assert.ok(html.includes(`href="${s}"`), s);
   assert.ok(!html.includes('/work/'), 'no links to case-study pages');
   assert.ok(!/case study/i.test(html), 'no "Case study" wording');
@@ -218,4 +218,13 @@ test('link preview: large image card with a 1200 x 630 PNG, and a 512 x 512 logo
 test('free tools section links to each tool and the tools home', () => {
   assert.equal(countClass('tool-card'), 3);
   for (const u of ['image-compressor/', 'qr-code-generator/', 'gst-calculator/', '']) assert.ok(html.includes(`href="https://tools.trybrix.site/${u}"`), u);
+});
+
+test('projects: each demo has a screenshot, its tech stack and a live-demo link on projects.trybrix.site', () => {
+  assert.match(html, /id="projects"/);
+  for (const p of site.projects) {
+    assert.ok(html.includes(`href="https://projects.trybrix.site/${p.slug}/"`), p.slug);
+    assert.ok(existsSync(file(`dist/projects/${p.slug}.jpg`)), `screenshot ${p.slug}`);
+    for (const t of p.tech) assert.ok(html.includes(`<li>${t}</li>`) || html.includes(`>${t}</li>`), `${p.slug}: ${t}`);
+  }
 });
