@@ -104,6 +104,7 @@ test('canonical points at trybrix.site', () => {
 
 // Every heading and intro comes from src/data/site.ts (CLAUDE.md rule: no text in components).
 import { site } from "../src/data/site.ts";
+import { MARK, markSvg } from "../src/data/brand.ts";
 test("section headings and intros come from the content file", () => {
   assert.ok(site.sections, "site.sections exists");
   const notFoundHtml = readFileSync(file("dist/404.html"), "utf8");
@@ -192,11 +193,12 @@ test('Google Analytics loads with Europe/UK consent defaults, without query stri
 });
 
 // ---------- TryBrix brand ----------
-test('brand: TryBrix logo, H1 with the brand line, TB monogram', () => {
+test('brand: TryBrix logo, H1 with the brand line, Block B mark everywhere', () => {
   assert.match(html, /class="logo__name"[^>]*>TryBrix</);
   assert.match(html, /<h1[^>]*>Build, launch and grow your business <span[^>]*>online<\/span><\/h1>/);
-  assert.ok(html.includes('data-initials="TB"'));
-  assert.ok(readFileSync(file('dist/favicon.svg'), 'utf8').includes('>TB<'));
+  // The same mark (src/data/brand.ts) in the header logo, the hero fallback and the favicon.
+  for (const p of MARK.parts) assert.ok(html.split(p.d).length - 1 >= 3, `mark part in logo, footer logo and hero: ${p.fill}`);
+  assert.equal(readFileSync(file('dist/favicon.svg'), 'utf8').trim(), markSvg());
 });
 
 test('brand: the founder is named only in About (and structured data)', () => {

@@ -9,16 +9,17 @@
   @font-face { font-family: Inter; font-weight: 100 900; src: url(../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2'); }
   * { box-sizing: border-box; margin: 0; }
   body { background: transparent; }
-  .mark { display: grid; place-items: center; background: linear-gradient(135deg, #ff6b4a, #ffa07a); color: #16123f; font-family: Poppins; font-weight: 700; letter-spacing: -.03em; }
+  /* The mark's SVG (src/data/brand.ts) is put into each .mark by build-brand.mjs. */
+  .mark svg { width: 100%; height: 100%; display: block; }
 
-  #logo { width: 512px; height: 512px; border-radius: 128px; font-size: 230px; padding-top: 14px; }
+  #logo { width: 512px; height: 512px; }
 
   #og { width: 1200px; height: 630px; position: relative; overflow: hidden; background: #16123f; color: #fff; font-family: Inter; padding: 84px 96px; display: flex; flex-direction: column; justify-content: center; }
   #og .glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
   #og .glow--a { width: 520px; height: 520px; right: -140px; top: -180px; background: #4f46e5; }
   #og .glow--b { width: 380px; height: 380px; right: 160px; bottom: -240px; background: #ff6b4a; opacity: .35; }
   #og .row { display: flex; align-items: center; gap: 28px; position: relative; }
-  #og .mark { width: 120px; height: 120px; border-radius: 32px; font-size: 54px; padding-top: 4px; box-shadow: 0 24px 50px -20px #ff6b4a; }
+  #og .mark { width: 120px; height: 120px; border-radius: 30px; box-shadow: 0 0 0 2px rgba(255,255,255,.16), 0 24px 50px -20px #ff6b4a; }
   #og .name { font-family: Poppins; font-weight: 700; font-size: 92px; letter-spacing: -.02em; }
   #og .line { position: relative; font-family: Poppins; font-weight: 600; font-size: 50px; line-height: 1.15; margin-top: 44px; }
   #og .line span { color: #2dd4bf; }
@@ -27,10 +28,10 @@
 </style>
 </head>
 <body>
-  <div id="logo" class="mark">TB</div>
+  <div id="logo" class="mark"></div>
   <div id="og">
     <span class="glow glow--a"></span><span class="glow glow--b"></span>
-    <div class="row"><div class="mark">TB</div><div class="name">TryBrix</div></div>
+    <div class="row"><div class="mark"></div><div class="name">TryBrix</div></div>
     <p class="line">Build, launch and <span>grow online.</span></p>
     <p class="what">Websites · Web apps · Google &amp; SEO · Ads · Free tools</p>
     <p class="url">trybrix.site</p>

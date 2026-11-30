@@ -7,7 +7,6 @@ export type Tint = 'indigo' | 'teal' | 'amber' | 'pink' | 'sky' | 'violet' | 'gr
 
 export const site = {
   name: 'TryBrix',
-  initials: 'TB',
   tagline: 'Build, launch and grow online.',
   url: 'https://trybrix.site',
   title: 'TryBrix · Websites, apps and free tools for growing businesses',
@@ -163,7 +162,7 @@ export const site = {
       { title: 'Why AI needed MCP', views: '930 views', tint: 'teal' as Tint },
     ],
     built: [
-      { name: 'Grain-particle hero', text: 'The "TB" at the top of this page: thousands of particles that react to your mouse and drift away as you scroll.', icon: 'Sparkle', tint: 'coral' as Tint },
+      { name: 'Grain-particle hero', text: 'The TryBrix mark at the top of this page: thousands of particles that react to your mouse and drift away as you scroll.', icon: 'Sparkle', tint: 'coral' as Tint },
       { name: 'Idea HQ dashboard', text: 'A project dashboard for ideas, to-dos, design kits and progress, saved to one file and run on a laptop.', icon: 'LayoutDashboard', tint: 'indigo' as Tint },
       { name: 'Hand-drawn video pipeline', text: 'Type a topic, get a whiteboard explainer video: script, voice, drawing-hand animation and thumbnail.', icon: 'Clapperboard', tint: 'amber' as Tint },
       { name: 'VoiceStudio', text: 'An offline voice-over studio that turns scripts into natural voice-overs without the cloud.', icon: 'AudioLines', tint: 'teal' as Tint },
