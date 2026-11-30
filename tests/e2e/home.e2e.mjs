@@ -75,7 +75,7 @@ test('phone: menu fills the screen below the header, no sideways scroll', async 
   await page.close();
 });
 
-test('phone: the AS stays formed while it is still in the lower half of the screen', async () => {
+test('phone: the monogram stays formed while it is still in the lower half of the screen', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
   await page.goto(SITE, { waitUntil: 'networkidle' });
   // Scroll so the monogram box sits in the lower half of the screen.

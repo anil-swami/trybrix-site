@@ -10,7 +10,7 @@ const countClass = (name) => count(new RegExp(`class="(?:[^"]*\\s)?${name}(?:\\s
 
 // ---------- Task 1: skeleton ----------
 test('page basics: title, description, one h1, language', () => {
-  assert.match(html, /<title>[^<]*Anil Swami[^<]*<\/title>/);
+  assert.match(html, /<title>TryBrix · [^<]*<\/title>/);
   assert.match(html, /<meta name="description" content="[^"]{50,}"/);
   assert.equal(count(/<h1[\s>]/g), 1);
   assert.match(html, /<html lang="en-IN"/);
@@ -43,7 +43,7 @@ test('old 3D build output is gone', () => {
 
 // ---------- Task 2: home sections ----------
 test('home has every section', () => {
-  for (const id of ['work', 'services', 'process', 'why', 'ai', 'about', 'faq', 'contact']) assert.match(html, new RegExp(`<section[^>]*id="${id}"`), id);
+  for (const id of ['work', 'services', 'tools', 'process', 'why', 'ai', 'about', 'faq', 'contact']) assert.match(html, new RegExp(`<section[^>]*id="${id}"`), id);
 });
 
 test('selected work: two cards linking straight to the live sites (no case-study pages)', () => {
@@ -79,15 +79,21 @@ test('resume PDF is not linked from the home page', () => {
   assert.ok(!html.includes('anil-swami-resume.pdf'));
 });
 
-test('tech work only, and no Accounts Call', () => {
-  for (const w of [/digital marketing/i, /graphic design/i, /\bcanva\b/i, /accountscall/i, /accounts call/i]) assert.ok(!w.test(html), String(w));
+test('no design or video services, and no Accounts Call', () => {
+  for (const w of [/graphic design/i, /\bcanva\b/i, /accountscall/i, /accounts call/i]) assert.ok(!w.test(html), String(w));
 });
 
 // ---------- Task 3: SEO ----------
-test('structured data: Person with profiles, and the web service', () => {
+test('structured data: TryBrix organisation with logo, website name, founder with profiles, and the service', () => {
   const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => [].concat(JSON.parse(m[1])['@graph'] || JSON.parse(m[1])));
+  const org = ld.find((d) => d['@type'] === 'Organization');
+  assert.equal(org?.name, 'TryBrix');
+  assert.equal(org.logo.url, 'https://trybrix.site/logo.png');
+  assert.equal(ld.find((d) => d['@type'] === 'WebSite')?.name, 'TryBrix');
   const person = ld.find((d) => d['@type'] === 'Person');
   assert.ok(person, 'Person');
+  assert.equal(person.name, 'Anil Swami');
+  assert.deepEqual(person.worksFor, { '@id': org['@id'] });
   for (const u of ['https://www.linkedin.com/in/anil-swami-5044bb176/', 'https://github.com/anil-swami', 'https://www.youtube.com/@Technly-990/']) assert.ok(person.sameAs.includes(u), u);
   assert.ok(ld.find((d) => d['@type'] === 'ProfessionalService'), 'ProfessionalService');
 });
@@ -183,4 +189,31 @@ test('Google Analytics loads with Europe/UK consent defaults, without query stri
     assert.ok(head.includes("'GB'") && head.includes("'DE'"), page);
     assert.match(head, /page_location: location\.origin \+ location\.pathname/, page);
   }
+});
+
+// ---------- TryBrix brand ----------
+test('brand: TryBrix logo, H1 with the brand line, TB monogram', () => {
+  assert.match(html, /class="logo__name"[^>]*>TryBrix</);
+  assert.match(html, /<h1[^>]*>Build, launch and grow your business <span[^>]*>online<\/span><\/h1>/);
+  assert.ok(html.includes('data-initials="TB"'));
+  assert.ok(readFileSync(file('dist/favicon.svg'), 'utf8').includes('>TB<'));
+});
+
+test('brand: the founder is named only in About (and structured data)', () => {
+  const visible = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<head>[\s\S]*?<\/head>/, '');
+  assert.equal((visible.match(/Anil Swami/g) || []).length, 1);
+  assert.ok(/<section[^>]*id="about"[\s\S]*Anil Swami[\s\S]*<\/section>/.test(visible));
+});
+
+test('link preview: large image card with a 1200 x 630 PNG, and a 512 x 512 logo', () => {
+  assert.ok(html.includes('<meta property="og:image" content="https://trybrix.site/og-image.png">'));
+  assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'));
+  const size = (p) => { const b = readFileSync(file(`dist/${p}`)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+  assert.deepEqual(size('og-image.png'), [1200, 630]);
+  assert.deepEqual(size('logo.png'), [512, 512]);
+});
+
+test('free tools section links to each tool and the tools home', () => {
+  assert.equal(countClass('tool-card'), 3);
+  for (const u of ['image-compressor/', 'qr-code-generator/', 'gst-calculator/', '']) assert.ok(html.includes(`href="https://tools.trybrix.site/${u}"`), u);
 });

@@ -1,4 +1,4 @@
-// Grain particles: they form the "AS" monogram in the hero, push away from the pointer, wander gently at rest,
+// Grain particles: they form the brand monogram (two letters from the canvas's data-initials) in the hero, push away from the pointer, wander gently at rest,
 // and scatter into a soft dust field behind the page as you scroll. Adapted from the Accounts Call design kit.
 // Off under reduced motion, Save-Data, or without canvas support.
 
@@ -118,7 +118,7 @@ export function startParticles(canvas: HTMLCanvasElement, getTarget: () => HTMLE
     ctx.globalAlpha = 1;
   };
 
-  buildShapes(small ? 1400 : 3200).then((built) => {
+  buildShapes(small ? 1400 : 3200, canvas.dataset.initials || 'TB').then((built) => {
     shapes = built;
     setShape(0);
     raf = requestAnimationFrame(frame);
@@ -157,25 +157,26 @@ function sample(draw: (g: CanvasRenderingContext2D) => void, colourOf: (r: numbe
   return out;
 }
 
-// Brand colours: coral and light coral for "A", mint and white for "S", indigo for the ring.
+// Brand colours: coral and light coral for the first letter, mint and white for the second, indigo for the ring.
 const byColour = (r: number, g: number, b: number) => {
   if (r > 200 && g < 160) return Math.random() < 0.72 ? 0 : 1; // coral
   if (g > 170 && b > 150 && r < 120) return Math.random() < 0.7 ? 2 : 3; // mint / white
   return 4; // indigo
 };
 
-async function buildShapes(n: number): Promise<Shape[]> {
+async function buildShapes(n: number, initials: string): Promise<Shape[]> {
   // The monogram uses Poppins Bold; wait for it so the letters are drawn in the right font.
   await document.fonts.load('700 100px Poppins').catch(() => {});
   const monogram = sample((g) => {
     g.textBaseline = 'middle';
     g.font = '700 250px Poppins, system-ui, sans-serif';
-    const wA = g.measureText('A').width, wS = g.measureText('S').width, gap = -6;
+    const [a, b = ''] = [...initials];
+    const wA = g.measureText(a).width, wS = g.measureText(b).width, gap = -6;
     const left = (S - (wA + wS + gap)) / 2;
     g.fillStyle = '#ff6b4a';
-    g.fillText('A', left, S / 2 + 10);
+    g.fillText(a, left, S / 2 + 10);
     g.fillStyle = '#2dd4bf';
-    g.fillText('S', left + wA + gap, S / 2 + 10);
+    g.fillText(b, left + wA + gap, S / 2 + 10);
     // A soft ring under the letters, in indigo.
     g.strokeStyle = '#8b85ff'; g.lineWidth = 6; g.lineCap = 'round';
     g.beginPath(); g.arc(S / 2, S / 2, 188, 0.18 * Math.PI, 0.82 * Math.PI); g.stroke();

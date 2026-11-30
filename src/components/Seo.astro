@@ -3,6 +3,9 @@ import { site } from '../data/site';
 interface Props { title: string; description: string; noindex?: boolean }
 const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL(site.ogImage, site.url).href;
+const org = `${site.url}/#org`;
+const address = { '@type': 'PostalAddress', addressLocality: 'Gurugram', addressCountry: 'IN' };
 ---
 <link rel="canonical" href={canonical} />
 {noindex && <meta name="robots" content="noindex,follow" />}
@@ -11,30 +14,55 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${site.name}: ${site.tagline}`} />
 <meta property="og:locale" content="en_IN" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={ogImage} />
 <script type="application/ld+json" set:html={JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Person',
-      '@id': `${site.url}/#anil`,
+      '@type': 'Organization',
+      '@id': org,
       name: site.name,
-      url: site.url,
-      email: `mailto:${site.email}`,
-      jobTitle: 'Web developer',
-      address: { '@type': 'PostalAddress', addressLocality: 'Gurugram', addressCountry: 'IN' },
+      url: `${site.url}/`,
+      logo: { '@type': 'ImageObject', url: new URL(site.logo, site.url).href, width: 512, height: 512 },
+      image: ogImage,
+      slogan: site.tagline,
+      description: site.description,
+      email: site.email,
+      address,
+      founder: { '@id': `${site.url}/#founder` },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      name: site.name,
+      alternateName: ['TryBrix.site', 'trybrix'],
+      url: `${site.url}/`,
+      publisher: { '@id': org },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${site.url}/#founder`,
+      name: site.founder.name,
+      jobTitle: `${site.founder.role}, ${site.name}`,
+      worksFor: { '@id': org },
       sameAs: [site.links.linkedin, site.links.github, site.links.youtube],
-      knowsAbout: ['Web development', 'Astro', 'Node.js', 'React', 'SEO', 'AI-assisted development'],
+      knowsAbout: ['Web development', 'Astro', 'Node.js', 'React', 'SEO', 'Google Ads', 'AI-assisted development'],
     },
     {
       '@type': 'ProfessionalService',
-      name: `${site.name}: website design and development`,
-      url: site.url,
-      founder: { '@id': `${site.url}/#anil` },
+      '@id': `${site.url}/#service`,
+      name: site.name,
+      url: `${site.url}/`,
+      image: ogImage,
+      parentOrganization: { '@id': org },
       description: site.description,
-      areaServed: 'IN',
-      address: { '@type': 'PostalAddress', addressLocality: 'Gurugram', addressCountry: 'IN' },
+      address,
       serviceType: site.services.map((s) => s.title),
     },
   ],

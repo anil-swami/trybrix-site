@@ -4,7 +4,7 @@ import { site } from '../../data/site';
 const h = site.hero;
 ---
 <section class="hero" aria-label="Introduction">
-  <canvas class="particles" data-particles aria-hidden="true"></canvas>
+  <canvas class="particles" data-particles data-initials={site.initials} aria-hidden="true"></canvas>
   <div class="hero__bg" aria-hidden="true">
     <span class="blob blob--coral"></span>
     <span class="blob blob--mint"></span>
@@ -33,7 +33,7 @@ const h = site.hero;
 <script>
   import { startParticles } from '../../scripts/particles';
 
-  // Grain particles form the AS monogram. Skipped for reduced motion or Save-Data; the static monogram shows instead.
+  // Grain particles form the brand monogram. Skipped for reduced motion or Save-Data; the static monogram shows instead.
   const canvas = document.querySelector<HTMLCanvasElement>('[data-particles]');
   const visual = document.querySelector<HTMLElement>('[data-hero-visual]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
