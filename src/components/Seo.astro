@@ -35,7 +35,7 @@ const address = { '@type': 'PostalAddress', addressLocality: 'Gurugram', address
       description: site.description,
       email: site.email,
       address,
-      founder: { '@id': `${site.url}/#founder` },
+      sameAs: [site.links.youtube],
     },
     {
       '@type': 'WebSite',
@@ -44,15 +44,6 @@ const address = { '@type': 'PostalAddress', addressLocality: 'Gurugram', address
       alternateName: ['TryBrix.site', 'trybrix'],
       url: `${site.url}/`,
       publisher: { '@id': org },
-    },
-    {
-      '@type': 'Person',
-      '@id': `${site.url}/#founder`,
-      name: site.founder.name,
-      jobTitle: `${site.founder.role}, ${site.name}`,
-      worksFor: { '@id': org },
-      sameAs: [site.links.linkedin, site.links.github, site.links.youtube],
-      knowsAbout: ['Web development', 'Astro', 'Node.js', 'React', 'SEO', 'Google Ads', 'AI-assisted development'],
     },
     {
       '@type': 'ProfessionalService',

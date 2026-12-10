@@ -1,6 +1,5 @@
 ---
 import Icon from '../Icon.astro';
-import BrandIcon from '../BrandIcon.astro';
 import { site, whatsappLink } from '../../data/site';
 const wa = whatsappLink();
 const t = site.sections.contact;
@@ -14,11 +13,6 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(t.subject)}`;
       <div class="contact__copy">
         <h2>{t.title} <span class="grad-text">{t.highlight}</span></h2>
         <p>{t.text}</p>
-        <ul class="contact__social">
-          <li><a href={site.links.linkedin} target="_blank" rel="noopener"><BrandIcon name="linkedin" size={18} /> LinkedIn</a></li>
-          <li><a href={site.links.github} target="_blank" rel="noopener"><Icon name="GitBranch" size={18} /> GitHub</a></li>
-          <li><a href={site.links.youtube} target="_blank" rel="noopener"><BrandIcon name="youtube" size={18} /> YouTube</a></li>
-        </ul>
       </div>
       <div class="contact__actions">
         <a class="btn" href={mail}><Icon name="Mail" size={18} /> {t.cta}</a>
@@ -39,10 +33,6 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(t.subject)}`;
   .contact__copy, .contact__actions { position: relative; }
   .contact h2 { color: #fff; margin-bottom: .6rem; }
   .contact p { color: rgba(255,255,255,.85); font-size: 1.08rem; }
-  .contact__social { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin: 1.2rem 0 0; padding: 0; }
-  .contact__social { --brand-inner: var(--deep-2); }
-  .contact__social a { display: inline-flex; align-items: center; gap: .45rem; color: rgba(255,255,255,.85); text-decoration: none; font-weight: 500; }
-  .contact__social a:hover { color: var(--mint); }
   .contact__actions { display: flex; flex-direction: column; align-items: flex-end; gap: .8rem; }
   .contact__email { font-size: .92rem; color: rgba(255,255,255,.7); }
   @media (max-width: 960px) { .contact__box { grid-template-columns: 1fr; } .contact__actions { align-items: flex-start; } }

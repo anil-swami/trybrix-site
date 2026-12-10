@@ -16,8 +16,9 @@ test('page basics: title, description, one h1, language', () => {
   assert.match(html, /<html lang="en-IN"/);
 });
 
-test('email link uses the lower-case Gmail address', () => {
-  assert.ok(html.includes('href="mailto:anilswami5388@gmail.com"'));
+test('email links use the official TryBrix address, never a personal one', () => {
+  assert.ok(html.includes('href="mailto:hello@trybrix.site"'));
+  assert.ok(!/gmail\.com/i.test(html));
 });
 
 test('no WhatsApp links while no number is set', () => {
@@ -43,7 +44,7 @@ test('old 3D build output is gone', () => {
 
 // ---------- Task 2: home sections ----------
 test('home has every section', () => {
-  for (const id of ['work', 'services', 'tools', 'process', 'why', 'ai', 'about', 'faq', 'contact']) assert.match(html, new RegExp(`<section[^>]*id="${id}"`), id);
+  for (const id of ['work', 'services', 'pricing', 'tools', 'process', 'why', 'about', 'faq', 'contact']) assert.match(html, new RegExp(`<section[^>]*id="${id}"`), id);
 });
 
 test('selected work: two cards linking straight to the live sites (no case-study pages)', () => {
@@ -53,13 +54,30 @@ test('selected work: two cards linking straight to the live sites (no case-study
   assert.ok(!/case study/i.test(html), 'no "Case study" wording');
 });
 
-test('menu has a "Let\'s play" link to the 3D portfolio', () => {
-  assert.match(html, /<a[^>]*href="https:\/\/3d\.trybrix\.site\/"[^>]*>[\s\S]{0,3000}?Let(&#39;|')s play/); // the icon's SVG sits before the text
+test('AI corner and "More we\'ve built" are hidden for now', () => {
+  assert.ok(!/<section[^>]*id="ai"/.test(html), 'no AI corner section');
+  assert.ok(!html.includes("More we've built") && !html.includes('More we&#39;ve built'), 'no "More we\'ve built" block');
+  assert.ok(!html.includes('class="more'), 'no more-cards');
 });
 
-test('tech-only CV is linked and exists', () => {
-  assert.ok(html.includes('href="/anil-swami-cv.pdf"'));
-  assert.ok(existsSync(file('dist/anil-swami-cv.pdf')));
+test('no personal details: founder name, CV, LinkedIn, GitHub or 3D-portfolio link', () => {
+  for (const w of ['Anil Swami', 'anil-swami', 'linkedin.com', 'github.com', '3d.trybrix.site', 'B.Tech']) assert.ok(!html.includes(w), w);
+  assert.ok(!readFileSync(file('dist/404.html'), 'utf8').includes('3d.trybrix.site'), '404 has no 3D link');
+});
+
+test('pricing: 8 plans with "from" prices, the presence pack, and the no-GST note', () => {
+  assert.equal(countClass('price-card'), 8);
+  for (const p of ['₹9,999', '₹24,999', '₹59,999', '₹40,000', '₹999', '₹5,999', '₹4,999', '₹1,499']) assert.ok(html.includes(p), p);
+  assert.ok(html.includes('Online Presence Pack'));
+  assert.ok(html.includes('No GST is added'));
+  assert.match(html, /<a href="\/#pricing"[^>]*>Pricing<\/a>/);
+});
+
+test('about: generic TryBrix text and the technology we deliver with', () => {
+  const about = html.match(/<section[^>]*id="about"[\s\S]*?<\/section>/)[0];
+  assert.ok(about.includes('Technology we use to deliver'));
+  for (const g of site.about.stack) assert.ok(about.includes(g.group.replace('&', '&amp;')), g.group);
+  for (const pt of site.about.points) assert.ok(about.includes(pt), pt);
 });
 
 test('4 services, 4 steps, 5 FAQs, 4 counters', () => {
@@ -69,7 +87,7 @@ test('4 services, 4 steps, 5 FAQs, 4 counters', () => {
   assert.equal(count(/data-count="\d+"/g), 4);
 });
 
-test('AI corner links the Technly channel', () => {
+test('footer still links the Technly channel', () => {
   assert.ok(html.includes('href="https://www.youtube.com/@Technly-990/"'));
 });
 
@@ -84,17 +102,15 @@ test('no design or video services, and no Accounts Call', () => {
 });
 
 // ---------- Task 3: SEO ----------
-test('structured data: TryBrix organisation with logo, website name, founder with profiles, and the service', () => {
+test('structured data: TryBrix organisation with logo, website name and the service; no Person', () => {
   const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => [].concat(JSON.parse(m[1])['@graph'] || JSON.parse(m[1])));
   const org = ld.find((d) => d['@type'] === 'Organization');
   assert.equal(org?.name, 'TryBrix');
   assert.equal(org.logo.url, 'https://trybrix.site/logo.png');
+  assert.equal(org.email, 'hello@trybrix.site');
+  assert.ok(!org.founder, 'no founder');
   assert.equal(ld.find((d) => d['@type'] === 'WebSite')?.name, 'TryBrix');
-  const person = ld.find((d) => d['@type'] === 'Person');
-  assert.ok(person, 'Person');
-  assert.equal(person.name, 'Anil Swami');
-  assert.deepEqual(person.worksFor, { '@id': org['@id'] });
-  for (const u of ['https://www.linkedin.com/in/anil-swami-5044bb176/', 'https://github.com/anil-swami', 'https://www.youtube.com/@Technly-990/']) assert.ok(person.sameAs.includes(u), u);
+  assert.ok(!ld.find((d) => d['@type'] === 'Person'), 'no Person');
   assert.ok(ld.find((d) => d['@type'] === 'ProfessionalService'), 'ProfessionalService');
 });
 
@@ -109,6 +125,7 @@ test("section headings and intros come from the content file", () => {
   assert.ok(site.sections, "site.sections exists");
   const notFoundHtml = readFileSync(file("dist/404.html"), "utf8");
   for (const [key, sec] of Object.entries(site.sections)) {
+    if (key === "ai") continue; // AI corner is hidden for now (10 Dec 2026)
     const page = key === "notFound" ? notFoundHtml : html; // the 404 wording lives on the 404 page
     for (const field of ["eyebrow", "title", "highlight"]) {
       const v = sec[field];
@@ -150,7 +167,7 @@ test('404 page: on-brand, not indexed, with ways back', () => {
   assert.match(h, /not found/i);
   assert.ok(h.includes('<meta name="robots" content="noindex'));
   assert.equal((h.match(/<h1[\s>]/g) || []).length, 1);
-  for (const href of ['href="/"', 'href="/#work"', 'href="/#contact"', 'href="https://3d.trybrix.site/"']) assert.ok(h.includes(href), href);
+  for (const href of ['href="/"', 'href="/#work"', 'href="/#contact"']) assert.ok(h.includes(href), href);
 });
 
 // ---------- Footer: links to the free tools and the privacy policy (AdSense reviewers look for both) ----------
@@ -199,12 +216,6 @@ test('brand: TryBrix logo, H1 with the brand line, Block B mark everywhere', () 
   // The same mark (src/data/brand.ts) in the header logo, the hero fallback and the favicon.
   for (const p of MARK.parts) assert.ok(html.split(p.d).length - 1 >= 3, `mark part in logo, footer logo and hero: ${p.fill}`);
   assert.equal(readFileSync(file('dist/favicon.svg'), 'utf8').trim(), markSvg());
-});
-
-test('brand: the founder is named only in About (and structured data)', () => {
-  const visible = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<head>[\s\S]*?<\/head>/, '');
-  assert.equal((visible.match(/Anil Swami/g) || []).length, 1);
-  assert.ok(/<section[^>]*id="about"[\s\S]*Anil Swami[\s\S]*<\/section>/.test(visible));
 });
 
 test('link preview: large image card with a 1200 x 630 PNG, and a 512 x 512 logo', () => {

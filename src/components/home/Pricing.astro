@@ -1,0 +1,106 @@
+---
+import Icon from '../Icon.astro';
+import { site } from '../../data/site';
+const p = site.pricing;
+const t = site.sections.pricing;
+---
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><Icon name="Tag" size={15} /> {t.eyebrow}</span>
+      <h2>{t.title} <span class="grad-text--light">{t.highlight}</span></h2>
+      <p>{t.intro}</p>
+    </div>
+
+    {p.groups.map((g, gi) => (
+      <>
+        <div class="price-group__head reveal">
+          <h3>{g.title}</h3>
+          <span>{g.note}</span>
+        </div>
+        <div class="prices">
+          {g.plans.map((plan, i) => (
+            <article class:list={['price-card reveal', { 'is-popular': plan.popular }]} data-tint={plan.tint} style={`--d:${i * 0.08}s`}>
+              {plan.popular && <span class="price-card__badge"><Icon name="Star" size={13} /> {t.popular}</span>}
+              <h4>{plan.name}</h4>
+              <p class="price-card__text">{plan.text}</p>
+              <p class="price-card__price"><small>{t.from}</small> <b>{plan.price}</b> <small>{g.unit}</small></p>
+              <ul>
+                {plan.items.map((it) => <li><Icon name="Check" size={16} /> {it}</li>)}
+              </ul>
+              <a class="btn btn--outline btn--sm price-card__cta" href="/#contact">{t.cta} <Icon name="ArrowRight" size={16} /></a>
+            </article>
+          ))}
+        </div>
+
+        {gi === 0 && (
+          <div class="pack reveal">
+            <div class="pack__copy">
+              <span class="pack__eyebrow"><Icon name="Rocket" size={15} /> {p.pack.eyebrow}</span>
+              <h3>{p.pack.name}</h3>
+              <p>{p.pack.text}</p>
+              <ul>{p.pack.items.map((it) => <li><Icon name="Check" size={16} /> {it}</li>)}</ul>
+            </div>
+            <div class="pack__price">
+              <b>{p.pack.price}</b>
+              <span>{p.pack.then}</span>
+              <a class="btn" href="/#contact">{t.packCta} <Icon name="ArrowRight" size={18} /></a>
+            </div>
+          </div>
+        )}
+      </>
+    ))}
+
+    <ul class="price-notes reveal">
+      {p.notes.map((n) => <li><Icon name={n.icon} size={18} /> {n.text}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .price-group__head { display: flex; align-items: baseline; gap: .8rem; margin: 0 0 1.2rem; }
+  .price-group__head h3 { margin: 0; font-size: 1.35rem; }
+  .price-group__head span { color: var(--muted); font-size: .95rem; }
+  .prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-bottom: 2.5rem; }
+  .price-card { position: relative; display: flex; flex-direction: column; padding: 1.6rem 1.4rem 1.4rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--tint); transition: transform .3s ease, box-shadow .3s ease; }
+  .price-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .price-card.is-popular { box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--tint) 45%, var(--line)); border-top-color: var(--tint); }
+  .price-card__badge { position: absolute; top: -.85rem; right: 1.1rem; display: inline-flex; align-items: center; gap: .3rem; padding: .25rem .7rem; border-radius: 999px; background: var(--tint); color: #fff; font-family: var(--font-head); font-weight: 600; font-size: .78rem; }
+  .price-card h4 { font-size: 1.15rem; margin-bottom: .3rem; }
+  .price-card__text { color: var(--muted); font-size: .94rem; margin: 0 0 1rem; min-height: 2.9em; }
+  .price-card__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem; margin: 0 0 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+  .price-card__price b { font-family: var(--font-head); font-size: 1.9rem; color: var(--deep); letter-spacing: -.02em; }
+  .price-card__price small { color: var(--muted); font-size: .88rem; }
+  .price-card ul, .pack ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  .price-card ul { flex: 1; align-content: start; margin-bottom: 1.3rem; }
+  .price-card li, .pack li { display: flex; gap: .5rem; align-items: flex-start; font-size: .93rem; }
+  .price-card li { color: var(--ink, var(--deep)); }
+  .price-card li :global(.icon) { flex: none; margin-top: .2rem; color: var(--tint); }
+  .price-card__cta { align-self: flex-start; }
+
+  .pack { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; margin: 0 0 3rem; padding: clamp(1.8rem, 4vw, 2.6rem); border-radius: 24px; color: #fff; background: linear-gradient(120deg, var(--deep) 0%, var(--deep-3) 65%, var(--primary) 100%); box-shadow: var(--shadow-lg); }
+  .pack__eyebrow { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--font-head); font-weight: 600; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--mint); margin-bottom: .6rem; }
+  .pack h3 { color: #fff; font-size: 1.6rem; margin-bottom: .4rem; }
+  .pack p { color: rgba(255,255,255,.85); margin: 0 0 1.1rem; }
+  .pack ul { grid-template-columns: 1fr 1fr; }
+  .pack li :global(.icon) { flex: none; margin-top: .2rem; color: var(--mint); }
+  .pack__price { display: flex; flex-direction: column; align-items: flex-end; gap: .4rem; text-align: right; }
+  .pack__price b { font-family: var(--font-head); font-size: 2.6rem; line-height: 1; }
+  .pack__price span { color: rgba(255,255,255,.8); margin-bottom: .8rem; }
+
+  .price-notes { list-style: none; margin: 0; padding: 1.2rem 1.4rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem 2rem; border-radius: var(--radius); background: var(--bg-soft); }
+  .price-notes li { display: inline-flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .95rem; }
+  .price-notes :global(.icon) { color: var(--primary); }
+
+  @media (max-width: 1100px) { .prices { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 820px) {
+    .pack { grid-template-columns: 1fr; }
+    .pack__price { align-items: flex-start; text-align: left; }
+  }
+  @media (max-width: 560px) {
+    .prices { grid-template-columns: 1fr; }
+    .pack ul { grid-template-columns: 1fr; }
+    .pack .btn { width: 100%; }
+    .price-notes { justify-content: flex-start; }
+  }
+</style>

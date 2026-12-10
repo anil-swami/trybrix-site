@@ -5,8 +5,9 @@ Design: docs/superpowers/specs/2026-11-28-portfolio-rebuild-design.md. Read it b
 ## Working rules
 - Astro static site. No server, no API calls, no secrets. Built into `dist/`, which is committed (GitHub Pages publishes it from `main`).
 - Never hardcode text in components. All words and links live in `src/data/site.ts`.
-- Brand first (since 30 Nov 2026): "TryBrix · Build, launch and grow online.", voice "we". The founder (Anil Swami) is named only in About, the CV and structured data.
-- Services: websites, web apps & dashboards, Google setup & SEO, ads & digital marketing. No graphic-design or video services.
+- Brand only (since 10 Dec 2026): "TryBrix · Build, launch and grow online.", voice "we". No founder name, CV, LinkedIn/GitHub or 3D-portfolio link anywhere on the site. Email: hello@trybrix.site (Zoho Mail free plan).
+- Pricing section (since 10 Dec 2026): "from" prices in site.ts → pricing. No GST is added (Ani is not GST registered). The AI corner is hidden (component kept), the "More we have built" block is removed.
+- Services: websites, web apps & dashboards, Google setup & SEO, ads & social media posts. No graphic-design or video services.
 - Logo and link-preview images come from scripts/brand.html: run `npm run brand` after changing it.
 - Brand: deep #16123f, indigo #4f46e5, coral #ff6b4a (buttons, deep text), mint #2dd4bf. Pattern: the Accounts Call design kit.
 - Keep `public/accountscall/` (client preview) and `public/anil-swami-resume.pdf` untouched.

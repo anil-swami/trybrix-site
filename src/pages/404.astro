@@ -16,7 +16,6 @@ const t = site.sections.notFound;
         <a class="btn btn--ghost" href="/#work">{t.work}</a>
         <a class="btn btn--ghost" href="/#contact">{t.contact}</a>
       </div>
-      <p class="nf__play">{t.playHint} <a href={site.play.href}><Icon name="Gamepad2" size={16} /> {site.play.label}</a></p>
     </div>
   </section>
 </BaseLayout>
@@ -34,8 +33,5 @@ const t = site.sections.notFound;
   .nf h1 { color: #fff; }
   .nf p { color: rgba(255,255,255,.82); font-size: 1.12rem; }
   .nf__btns { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin: 2rem 0 2.2rem; }
-  .nf__play { font-size: .98rem !important; }
-  .nf__play a { display: inline-flex; align-items: center; gap: .35rem; color: var(--mint); font-weight: 600; text-decoration: none; }
-  .nf__play a:hover { text-decoration: underline; }
   @media (prefers-reduced-motion: reduce) { .nf__num { animation: none; } }
 </style>

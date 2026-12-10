@@ -56,19 +56,6 @@ const t = site.sections.work;
       </div>
     </div>
 
-    <h3 class="more__title reveal">{t.moreTitle}</h3>
-    <div class="more">
-      {site.more.map((m, i) => (
-        <a class="more-card reveal" href={m.url} target="_blank" rel="noopener" data-tint={m.tint} style={`--d:${i * 0.08}s`}>
-          <span class="more-card__icon"><Icon name={m.icon} size={24} /></span>
-          <span class="more-card__body">
-            <b>{m.name}</b>
-            <span>{m.text}</span>
-            <span class="more-card__link">{m.link} <Icon name="ArrowUpRight" size={15} /></span>
-          </span>
-        </a>
-      ))}
-    </div>
   </div>
 </section>
 
@@ -96,14 +83,5 @@ const t = site.sections.work;
   .tags li { font-size: .82rem; padding: .25rem .7rem; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink); }
   .case-card__links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: auto; }
 
-  .more__title { margin: 3.5rem 0 1.2rem; font-size: 1.25rem; }
-  .more { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-  .more-card { display: flex; gap: 1rem; padding: 1.3rem 1.4rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: transform .3s ease, box-shadow .3s ease; }
-  .more-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
-  .more-card__icon { width: 52px; height: 52px; flex: none; border-radius: 15px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--tint), color-mix(in srgb, var(--tint) 65%, black)); box-shadow: 0 10px 20px -10px var(--tint); }
-  .more-card__body { display: flex; flex-direction: column; gap: .25rem; }
-  .more-card__body b { font-family: var(--font-head); font-weight: 600; color: var(--deep); }
-  .more-card__body > span:not(.more-card__link) { color: var(--muted); font-size: .95rem; }
-  .more-card__link { display: inline-flex; align-items: center; gap: .3rem; margin-top: .3rem; font-family: var(--font-head); font-weight: 600; font-size: .9rem; color: var(--primary); }
-  @media (max-width: 960px) { .cases, .more { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) { .cases { grid-template-columns: 1fr; } }
 </style>
