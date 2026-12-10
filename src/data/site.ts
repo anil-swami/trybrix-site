@@ -13,7 +13,7 @@ export const site = {
   description:
     'TryBrix helps businesses build, launch and grow online: fast websites, web apps, Google setup, SEO and ads, plus free online tools. Based in Gurugram, India.',
   location: 'Gurugram, India',
-  // Official mailbox (Zoho Mail, free plan). Do not publish before it receives mail.
+  // Official mailbox on Google Workspace (Business Base), live since 10 Dec 2026.
   email: 'hello@trybrix.site',
   // Square brand logo for search engines (structured data) and the link-preview image (1200 x 630).
   // Both are made from scripts/brand.html by `npm run brand`.

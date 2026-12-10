@@ -5,7 +5,7 @@ Design history (private, outside the repo): C:\Ani\TryBrix\docs\trybrix-site-his
 ## Working rules
 - Astro static site. No server, no API calls, no secrets. Built into `dist/`, which is committed (GitHub Pages publishes it from `main`).
 - Never hardcode text in components. All words and links live in `src/data/site.ts`.
-- Brand only (since 10 Dec 2026): "TryBrix · Build, launch and grow online.", voice "we". No founder name, CV, LinkedIn/GitHub or 3D-portfolio link anywhere on the site. Email: hello@trybrix.site (Zoho Mail free plan).
+- Brand only (since 10 Dec 2026): "TryBrix · Build, launch and grow online.", voice "we". No founder name, CV, LinkedIn/GitHub or 3D-portfolio link anywhere on the site. Email: hello@trybrix.site (Google Workspace Business Base, since 10 Dec 2026).
 - Pricing section (since 10 Dec 2026): "from" prices in site.ts → pricing. No GST is added (Ani is not GST registered). The AI corner is hidden (component kept), the "More we have built" block is removed.
 - Services: websites, web apps & dashboards, Google setup & SEO, ads & social media posts. No graphic-design or video services.
 - Logo and link-preview images come from scripts/brand.html: run `npm run brand` after changing it.
