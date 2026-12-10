@@ -1,0 +1,56 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f201801408.webp",
+   "files": [
+    "photo-f201801408-500.webp",
+    "photo-f201801408-960.webp",
+    "photo-f201801408-1280.webp",
+    "photo-f201801408.webp",
+    "photo-f201801408-780x975.webp"
+   ],
+   "id": "f201801408",
+   "alt": "Lower Manhattan night skyline 20261003 – 1",
+   "by": "VynedJ",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lower_Manhattan_night_skyline_20261003_%E2%80%93_1.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f46864698.webp",
+   "files": [
+    "photo-f46864698-500.webp",
+    "photo-f46864698-960.webp",
+    "photo-f46864698-1280.webp",
+    "photo-f46864698.webp",
+    "photo-f46864698-780x975.webp"
+   ],
+   "id": "f46864698",
+   "alt": "Canary Wharf night",
+   "by": "Tohma",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Canary_Wharf_night.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f20438346.webp",
+   "files": [
+    "photo-f20438346-500.webp",
+    "photo-f20438346-960.webp",
+    "photo-f20438346-1280.webp",
+    "photo-f20438346.webp",
+    "photo-f20438346-780x975.webp"
+   ],
+   "id": "f20438346",
+   "alt": "Dallas at Night from South",
+   "by": "Wadems",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Dallas_at_Night_from_South.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+const o=[...document.querySelectorAll(".pg-toc a")];if(o.length){const r=new IntersectionObserver(e=>{for(const t of e)t.isIntersecting&&o.forEach(n=>n.toggleAttribute("aria-current",n.hash==="#"+t.target.id))},{rootMargin:"-30% 0px -60% 0px"});for(const e of o){const t=document.getElementById(e.hash.slice(1));t&&r.observe(t)}}
