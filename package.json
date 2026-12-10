@@ -1,5 +1,5 @@
 {
-  "name": "anil-swami-portfolio",
+  "name": "trybrix-site",
   "private": true,
   "version": "2.0.0",
   "type": "module",
@@ -10,7 +10,6 @@
     "test": "astro build && node --test \"tests/*.test.mjs\"",
     "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/*.e2e.mjs\"",
     "shots": "node scripts/screenshot.mjs",
-    "cv": "node scripts/build-cv.mjs",
     "brand": "node scripts/build-brand.mjs"
   },
   "dependencies": {

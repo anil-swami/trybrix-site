@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 
 const file = (p) => new URL(`../${p}`, import.meta.url);
 const html = readFileSync(file('dist/index.html'), 'utf8');
@@ -29,11 +29,11 @@ test('phone menu button exposes aria-expanded', () => {
   assert.match(html, /<button[^>]*class="[^"]*menu-toggle[^"]*"[^>]*aria-expanded="false"/);
 });
 
-test('client preview and resume survive the rebuild', () => {
+test('client preview survives; the CV and resume PDFs are gone', () => {
   assert.equal(readFileSync(file('dist/accountscall/index.html'), 'utf8'), readFileSync(file('public/accountscall/index.html'), 'utf8'));
   assert.ok(existsSync(file('dist/accountscall/classic/index.html')));
   assert.ok(existsSync(file('dist/accountscall/animated/index.html')));
-  assert.ok(existsSync(file('dist/anil-swami-resume.pdf')));
+  assert.deepEqual(readdirSync(file('dist')).filter((n) => n.endsWith('.pdf')), [], 'no PDFs on the site');
 });
 
 test('old 3D build output is gone', () => {
@@ -61,7 +61,7 @@ test('AI corner and "More we\'ve built" are hidden for now', () => {
 });
 
 test('no personal details: founder name, CV, LinkedIn, GitHub or 3D-portfolio link', () => {
-  for (const w of ['Anil Swami', 'anil-swami', 'linkedin.com', 'github.com', '3d.trybrix.site', 'B.Tech']) assert.ok(!html.includes(w), w);
+  for (const w of ['Founder', 'founder', 'linkedin.com', 'github.com', 'gmail.com', '3d.trybrix.site', 'B.Tech', '.pdf']) assert.ok(!html.includes(w), w);
   assert.ok(!readFileSync(file('dist/404.html'), 'utf8').includes('3d.trybrix.site'), '404 has no 3D link');
 });
 
@@ -89,12 +89,6 @@ test('4 services, 4 steps, 5 FAQs, 4 counters', () => {
 
 test('footer still links the Technly channel', () => {
   assert.ok(html.includes('href="https://www.youtube.com/@Technly-990/"'));
-});
-
-// The current resume PDF is a marketing CV with a personal phone number: not linked until a tech-only CV exists.
-// The file itself stays served at /anil-swami-resume.pdf so old links keep working.
-test('resume PDF is not linked from the home page', () => {
-  assert.ok(!html.includes('anil-swami-resume.pdf'));
 });
 
 test('no design or video services, and no Accounts Call', () => {

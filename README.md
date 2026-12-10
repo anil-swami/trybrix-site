@@ -1,6 +1,6 @@
-# trybrix.site: Anil Swami
+# trybrix.site: TryBrix
 
-Business-website portfolio built with Astro. Design: `docs/superpowers/specs/2026-11-28-portfolio-rebuild-design.md`.
+The TryBrix studio website, built with Astro.
 
 ```bash
 npm install
