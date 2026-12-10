@@ -1,0 +1,35 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f141957460.webp",
+   "files": [
+    "photo-f141957460-500.webp",
+    "photo-f141957460-960.webp",
+    "photo-f141957460.webp"
+   ],
+   "id": "f141957460",
+   "alt": "Canary Wharf Area at Night (01)",
+   "by": "Doyle of London",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Canary_Wharf_Area_at_Night_(01).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f176984506.webp",
+   "files": [
+    "photo-f176984506-500.webp",
+    "photo-f176984506-960.webp",
+    "photo-f176984506.webp"
+   ],
+   "id": "f176984506",
+   "alt": "DLF Building in Gachibowli, Hyderabad cyber city 01",
+   "by": "Pinakpani",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:DLF_Building_in_Gachibowli,_Hyderabad_cyber_city_01.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

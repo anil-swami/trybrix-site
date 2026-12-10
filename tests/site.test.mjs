@@ -31,8 +31,9 @@ test('phone menu button exposes aria-expanded', () => {
 
 test('client preview survives; the CV and resume PDFs are gone', () => {
   assert.equal(readFileSync(file('dist/accountscall/index.html'), 'utf8'), readFileSync(file('public/accountscall/index.html'), 'utf8'));
-  assert.ok(existsSync(file('dist/accountscall/classic/index.html')));
-  assert.ok(existsSync(file('dist/accountscall/animated/index.html')));
+  // the new Accounts Call site (built with BASE_PATH=/accountscall/), replacing the classic/animated options on 10 Dec 2026
+  for (const pg of ['services', 'services/virtual-cfo', 'about', 'blog', 'contact', 'faqs']) assert.ok(existsSync(file(`dist/accountscall/${pg}/index.html`)), pg);
+  assert.match(readFileSync(file('dist/accountscall/index.html'), 'utf8'), /<meta name="robots" content="noindex,nofollow">/);
   assert.deepEqual(readdirSync(file('dist')).filter((n) => n.endsWith('.pdf')), [], 'no PDFs on the site');
 });
 
